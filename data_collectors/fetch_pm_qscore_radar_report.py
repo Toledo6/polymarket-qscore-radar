@@ -95,6 +95,8 @@ td.q { max-width: 460px; }
 .be { background: #b45309; color: #fff; border-radius: 3px; padding: 0 4px; font-size: 10px; }
 .gate { background: #15803d; color: #fff; border-radius: 3px; padding: 0 4px; font-size: 10px; }
 tr:hover { background: rgba(128,128,128,.08); }
+.links a { color:#2563eb; text-decoration:none; }
+.links a:hover { text-decoration:underline; }
 """
 
 
@@ -144,6 +146,9 @@ def render_dashboard(rows: List[Dict[str, Any]], top: int = 25) -> str:
         f"<div class='meta'>latest snapshot {html.escape(ts)} | {n_latest} pools scanned | "
         f"{len(scored)} eligible+affordable ranked | {n_gate} pass $1.50 gate | {n_cliff} hit $1 cliff | "
         "comp-based estimator, ranked by cliff-applied payout ($200/pool, 0.33v retreat, eta 0.85)</div>\n"
+        "<div class='meta links'>source + fork: "
+        "<a href='https://github.com/Toledo6/polymarket-qscore-radar'>github.com/Toledo6/polymarket-qscore-radar</a>"
+        " | Telegram bot: <a href='https://t.me/Qscore423_bot'>@Qscore423_bot</a></div>\n"
         "<table>\n<thead><tr><th>#</th><th>Market</th><th>Rate</th><th>comp</th><th>Share</th>"
         "<th>Gross/d</th><th>Payout/d</th><th>Cost</th><th>Mid</th><th>v</th><th>minSz</th></tr></thead>\n<tbody>\n"
         + "\n".join(body) +
