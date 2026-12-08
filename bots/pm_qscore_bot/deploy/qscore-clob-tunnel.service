@@ -1,0 +1,15 @@
+[Unit]
+Description=SSH tunnel old-gcp 127.0.0.1:8787 -> aws-hk 127.0.0.1:8788 (Polymarket CLOB exec gateway)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hu8156733
+ExecStart=/usr/bin/ssh -N -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes -i /home/hu8156733/.ssh/id_ed25519 -L 127.0.0.1:8787:127.0.0.1:8788 admin@95.41.6.66
+Restart=always
+RestartSec=10
+MemoryMax=32M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Polymarket CLOB execution gateway (stdlib forwarder, aws-hk HK egress)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=admin
+WorkingDirectory=/home/admin/qscore-gw
+ExecStart=/usr/bin/python3 /home/admin/qscore-gw/execution_gateway.py --bind 127.0.0.1 --port 8788
+Restart=always
+RestartSec=5
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

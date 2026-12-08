@@ -1,0 +1,18 @@
+[Unit]
+Description=Polymarket Q-Score Telegram Bot (Phase 1 info layer)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hu8156733
+EnvironmentFile=/etc/alpha-lab/pm-qscore-bot.env
+WorkingDirectory=/var/lib/alpha-lab/track3_dev/qscore_bot
+ExecStart=/var/lib/alpha-lab/track3_dev/qscore_bot/.venv/bin/python main.py
+Restart=on-failure
+RestartSec=10
+MemoryMax=256M
+CPUQuota=40%
+
+[Install]
+WantedBy=multi-user.target
